@@ -1,0 +1,21 @@
+{
+  "name": "Guitar Master Pro - Scales & Chords",
+  "short_name": "Guitar Master",
+  "description": "Escalas, Modos y Acordes para guitarra con diapasón interactivo",
+  "start_url": "./Guitar_MAster_Pro_10.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "landscape",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "education"],
+  "screenshots": []
+}

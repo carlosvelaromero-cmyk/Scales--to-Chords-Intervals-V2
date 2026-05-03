@@ -1,0 +1,22 @@
+# GitLab Pages - Deploy Guitar Master PWA
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp Guitar_MAster_Pro_10.html public/index.html
+    - cp manifest.json public/
+    - cp sw.js public/
+    - cp icon.svg public/
+    - |
+      cat > public/generate-icons.html << 'HTMLEOF'
+      <!DOCTYPE html><html><head><title>Icons</title></head><body>
+      <script>
+        // Auto-redirect to app
+        window.location.href = './index.html';
+      </script></body></html>
+      HTMLEOF
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

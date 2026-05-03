@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator - Guitar Master PWA</title></head>
+<body style="background:#0f172a; color:white; font-family:sans-serif; padding:20px;">
+  <h2>Guitar Master PWA - Icon Generator</h2>
+  <p>Haz clic en cada botón para descargar el ícono correspondiente:</p>
+  
+  <canvas id="c192" width="192" height="192" style="display:none"></canvas>
+  <canvas id="c512" width="512" height="512" style="display:none"></canvas>
+  
+  <div style="display:flex; gap:20px; margin:20px 0; align-items:flex-start;">
+    <div>
+      <p>Vista previa 192x192:</p>
+      <canvas id="preview192" width="192" height="192" style="border:2px solid #3b82f6; border-radius:12px;"></canvas><br>
+      <button onclick="download(192)" style="margin-top:10px; background:#3b82f6; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold;">⬇ Descargar icon-192.png</button>
+    </div>
+    <div>
+      <p>Vista previa 512x512 (reducida):</p>
+      <canvas id="preview512" width="192" height="192" style="border:2px solid #3b82f6; border-radius:12px;"></canvas><br>
+      <button onclick="download(512)" style="margin-top:10px; background:#3b82f6; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold;">⬇ Descargar icon-512.png</button>
+    </div>
+  </div>
+
+  <script>
+    const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="80" fill="#0f172a"/>
+  <ellipse cx="220" cy="340" rx="90" ry="110" fill="#1e3a5f" stroke="#3b82f6" stroke-width="6"/>
+  <ellipse cx="220" cy="340" rx="60" ry="75" fill="#0f172a" stroke="#3b82f6" stroke-width="3" opacity="0.5"/>
+  <ellipse cx="220" cy="270" rx="55" ry="45" fill="#1e3a5f" stroke="#3b82f6" stroke-width="6"/>
+  <rect x="205" y="100" width="30" height="180" rx="8" fill="#334155" stroke="#64748b" stroke-width="3"/>
+  <line x1="205" y1="140" x2="235" y2="140" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="205" y1="165" x2="235" y2="165" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="205" y1="190" x2="235" y2="190" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="205" y1="215" x2="235" y2="215" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="205" y1="240" x2="235" y2="240" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="212" y1="100" x2="212" y2="310" stroke="#cbd5e1" stroke-width="1" opacity="0.7"/>
+  <line x1="218" y1="100" x2="218" y2="310" stroke="#cbd5e1" stroke-width="1.2" opacity="0.7"/>
+  <line x1="224" y1="100" x2="224" y2="310" stroke="#cbd5e1" stroke-width="1.5" opacity="0.7"/>
+  <line x1="230" y1="100" x2="230" y2="310" stroke="#cbd5e1" stroke-width="1.8" opacity="0.7"/>
+  <rect x="200" y="70" width="40" height="40" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/>
+  <circle cx="200" cy="80" r="6" fill="#3b82f6"/>
+  <circle cx="240" cy="80" r="6" fill="#3b82f6"/>
+  <circle cx="200" cy="100" r="6" fill="#3b82f6"/>
+  <circle cx="240" cy="100" r="6" fill="#3b82f6"/>
+  <circle cx="220" cy="340" r="28" fill="none" stroke="#3b82f6" stroke-width="4"/>
+  <circle cx="220" cy="340" r="18" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="195" y="390" width="50" height="8" rx="3" fill="#3b82f6"/>
+  <text x="310" y="200" font-family="Arial" font-size="80" fill="#3b82f6" opacity="0.9">♪</text>
+  <text x="290" y="420" font-family="Arial Black, Arial" font-size="48" font-weight="900" fill="#3b82f6" letter-spacing="2">AI</text>
+  <circle cx="256" cy="256" r="240" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.2"/>
+</svg>`;
+
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      const blob = new Blob([svgStr], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+
+    function download(size) {
+      const canvasId = size === 192 ? 'c192' : 'c512';
+      const canvas = document.getElementById(canvasId);
+      const blob = new Blob([svgStr], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+        const link = document.createElement('a');
+        link.download = `icon-${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      img.src = url;
+    }
+
+    // Draw previews
+    drawIcon('preview192', 192);
+    drawIcon('preview512', 192);
+  </script>
+</body>
+</html>
